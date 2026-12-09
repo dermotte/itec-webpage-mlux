@@ -19,7 +19,7 @@ Due to the international nature of the Game Studies and Engineering program and 
 5. Basic Concepts in Game Programming ~ [slides](https://docs.google.com/presentation/d/1Uq-OEXTfSlYt2jP-myzcFkixCrkjL7m7g2Xx800x5fE/edit?usp=sharing) ~ [handout 1](https://drive.google.com/file/d/1dE1pLBhVsebq8QyjZWWgwR0Nem48dHg-/view?usp=sharing) ~ [handout 2](https://drive.google.com/file/d/1Dvb25Q66FILFSNPXhzZDZ-UJscpR1QhS/view?usp=sharing)
 6. Playtests and Evaluation ~ [slides](https://docs.google.com/presentation/d/1YK9t44MNANu8J9R91MC-bQBALlQN4Jf1C8vjOABKOok/edit?usp=sharing) ~ [handout](https://docs.google.com/document/d/1ZFNAnkMo3BIg5ljetnZ60w-UEkMjisqN/edit?usp=sharing&ouid=110300110919325770824&rtpof=true&sd=true)
 7. Evaluation of Game Prototypes ~ [slides](https://docs.google.com/presentation/d/1SX67MN8Xo2TxizERMDrC8h4KO_9VKpoKGVthqtVyUQw/edit?usp=sharing)
-8. Animation
+8. Animation ~ [slides](https://docs.google.com/presentation/d/1S7GnAO44ATN_rKdwpudLeEr9-aeUqHRq2N28KTJM87Q/edit?usp=sharing)
 9. Game Jam Survival Guide
 10. Sound & Interactive Music
 11. Tools & Tool Chain

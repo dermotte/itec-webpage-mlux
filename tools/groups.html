@@ -1,415 +1,1679 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- vibe coded with Codestral 2508 on 2025-12-18 by Mathias -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Group Randomizer</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome 6 CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <style>
+        :root {
+            color-scheme: dark;
+            --bg-base: #233342;
+            --bg-expired: #9b2226;
+            --text-ivory: #f5efe6;
+            --text-muted-ivory: rgba(245, 239, 230, 0.68);
+            --track-bg: rgba(245, 239, 230, 0.12);
+            --surface-card: rgba(42, 60, 77, 0.72);
+            --surface-card-header: rgba(50, 71, 91, 0.92);
+            --surface-btn: #32475b;
+            --surface-btn-hover: #3f5972;
+            --surface-btn-active: #2a3c4d;
+            --surface-border: rgba(245, 239, 230, 0.18);
+            --accent-green: #2f9e6f;
+            --accent-green-hover: #37b37e;
+            --accent-green-active: #27865e;
+            --accent-amber: hsl(42, 85%, 58%);
+            --accent-crimson: hsl(4, 73%, 56%);
+            --input-bg: rgba(245, 239, 230, 0.08);
+            --input-bg-focus: rgba(245, 239, 230, 0.13);
+            --input-border: rgba(245, 239, 230, 0.22);
+            --input-placeholder: rgba(245, 239, 230, 0.45);
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8f9fa;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--bg-base);
+            background-image: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.22) 100%);
+            background-attachment: fixed;
+            color: var(--text-ivory);
+            font-family: 'Lato', sans-serif;
+            transition: background-color 0.4s ease;
         }
-        .tab-content {
-            padding: 20px;
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
         }
-        .group-display {
+
+        /* Top Navigation Segmented Bar */
+        .app-header {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
-            align-items: stretch;
-            gap: 20px;
-            min-height: 80vh;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 1.5rem 0.5rem;
+            max-width: 1600px;
+            margin: 0 auto;
         }
-        .group-card {
-            flex: 1 1 300px;
-            max-width: 400px;
+
+        .app-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin: 0;
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            color: var(--text-ivory);
+        }
+
+        .app-brand i {
+            color: var(--accent-green);
+        }
+
+        .view-tabs {
+            display: inline-flex;
+            gap: 0.35rem;
+            padding: 0.3rem;
+            background-color: rgba(0, 0, 0, 0.18);
+            border: 1px solid var(--surface-border);
+            border-radius: 14px;
+        }
+
+        .view-tab-btn {
             border: none;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
             border-radius: 10px;
+            padding: 0.45rem 1.1rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            background: transparent;
+            color: var(--text-muted-ivory);
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+        }
+
+        .view-tab-btn:hover:not(:disabled) {
+            color: var(--text-ivory);
+            background-color: rgba(245, 239, 230, 0.08);
+        }
+
+        .view-tab-btn.is-active {
+            background-color: var(--surface-btn);
+            color: var(--text-ivory);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+        }
+
+        .view-tab-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* Harmonized Buttons */
+        .btn-theme-primary,
+        .btn-theme-secondary {
+            border-radius: 12px;
+            font-weight: 700;
+            padding: 0.6rem 1.15rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn-theme-primary:active,
+        .btn-theme-secondary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-theme-primary {
+            background-color: var(--accent-green);
+            border: 1px solid transparent;
+            color: var(--text-ivory);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-theme-primary:hover,
+        .btn-theme-primary:focus-visible {
+            background-color: var(--accent-green-hover);
+            color: #ffffff;
+        }
+
+        .btn-theme-primary:active {
+            background-color: var(--accent-green-active) !important;
+            color: var(--text-ivory) !important;
+        }
+
+        .btn-theme-secondary {
+            background-color: var(--surface-btn);
+            border: 1px solid var(--surface-border);
+            color: var(--text-ivory);
+        }
+
+        .btn-theme-secondary:hover,
+        .btn-theme-secondary:focus-visible {
+            background-color: var(--surface-btn-hover);
+            border-color: rgba(245, 239, 230, 0.32);
+            color: #ffffff;
+        }
+
+        .btn-theme-secondary:active {
+            background-color: var(--surface-btn-active) !important;
+            border-color: var(--surface-border) !important;
+            color: var(--text-ivory) !important;
+        }
+
+        /* Setup Panel & Form Controls */
+        .setup-wrapper {
+            max-width: 720px;
+            margin: 1.25rem auto 4.5rem;
+            padding: 0 1rem;
+        }
+
+        .setup-panel {
+            background-color: var(--surface-card);
+            border: 1px solid var(--surface-border);
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.26);
+            overflow: hidden;
+        }
+
+        .setup-panel-header {
+            padding: 1.25rem 1.5rem;
+            background-color: var(--surface-card-header);
+            border-bottom: 1px solid var(--surface-border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .setup-panel-title {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .setup-panel-body {
+            padding: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 700;
+            color: var(--text-ivory);
+            margin-bottom: 0.45rem;
+        }
+
+        .theme-input {
+            border-radius: 12px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text-ivory);
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .theme-input::placeholder {
+            color: var(--input-placeholder);
+        }
+
+        .theme-input:focus {
+            background-color: var(--input-bg-focus);
+            border-color: rgba(56, 184, 120, 0.65);
+            box-shadow: 0 0 0 0.2rem rgba(56, 184, 120, 0.2);
+            color: var(--text-ivory);
+            outline: none;
+        }
+
+        textarea.theme-input {
+            line-height: 1.45;
+            resize: vertical;
+            min-height: 220px;
+        }
+
+        .count-stepper {
+            display: flex;
+            align-items: stretch;
+            gap: 0.55rem;
+        }
+
+        .count-stepper input {
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            max-width: 120px;
+            -moz-appearance: textfield;
+        }
+
+        .count-stepper input::-webkit-outer-spin-button,
+        .count-stepper input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .stepper-btn {
+            width: 46px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.38rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            background-color: var(--track-bg);
+            border: 1px solid var(--surface-border);
+            color: var(--text-ivory);
+        }
+
+        .status-pill.is-ready i {
+            color: hsl(150, 54%, 47%);
+        }
+
+        .status-pill.is-warn i {
+            color: var(--accent-amber);
+        }
+
+        .validation-banner {
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            background-color: rgba(155, 34, 38, 0.42);
+            border: 1px solid var(--accent-crimson);
+            color: var(--text-ivory);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+        }
+
+        /* Results Section (Standard View) */
+        .results-section {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0.75rem 1.5rem 5rem;
+        }
+
+        .results-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid var(--track-bg);
+        }
+
+        .results-heading-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .results-title {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .results-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        /* Group Cards Grid (Standard Mode) */
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.15rem;
+            align-items: stretch;
+        }
+
+        .group-card {
+            background-color: var(--surface-card);
+            border: 1px solid var(--surface-border);
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
             overflow: hidden;
             display: flex;
             flex-direction: column;
         }
+
         .group-header {
-            background-color: #4a6fa5;
-            color: white;
-            padding: 15px;
-            text-align: center;
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-        .group-body {
-            flex-grow: 1;
-            padding: 20px;
-            background-color: white;
+            margin: 0;
+            padding: 0.75rem 1rem;
+            background-color: var(--surface-card-header);
+            border-bottom: 1px solid var(--surface-border);
             display: flex;
-            flex-direction: column;
-            justify-content: center;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-ivory);
         }
+
+        .group-header-title {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-width: 0;
+        }
+
+        .group-emoji {
+            font-size: 1.25em;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .group-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .group-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            background-color: var(--track-bg);
+            color: var(--text-muted-ivory);
+            font-variant-numeric: tabular-nums;
+            flex-shrink: 0;
+        }
+
+        .group-members {
+            list-style: none;
+            margin: 0;
+            padding: 0.85rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.45rem;
+            align-content: start;
+            flex: 1 1 auto;
+        }
+
         .group-member {
-            padding: 10px;
-            margin: 5px 0;
-            background-color: #f1f3f5;
-            border-radius: 5px;
+            padding: 0.48rem 0.75rem;
+            background-color: rgba(245, 239, 230, 0.07);
+            border: 1px solid rgba(245, 239, 230, 0.1);
+            border-radius: 8px;
             text-align: center;
-            font-size: 1.2rem;
+            font-size: 1.05rem;
+            line-height: 1.25;
+            color: var(--text-ivory);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
         }
-        .fullscreen-btn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 1000;
+
+        .group-card.is-filtered-out {
+            display: none;
         }
-        .beamer-view {
-            background-color: white;
-            padding: 30px;
-            min-height: 100vh;
+
+        .group-member.is-match {
+            background-color: rgba(47, 158, 111, 0.28);
+            border-color: rgba(56, 184, 120, 0.8);
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 0 0 1px rgba(56, 184, 120, 0.35);
         }
-        .beamer-group-row {
+
+        .group-member.is-dimmed {
+            opacity: 0.42;
+        }
+
+        /* Mobile-Friendly Name Filter Bar */
+        .filter-bar {
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-between;
-            margin-bottom: 40px;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
         }
-        .beamer-group {
-            flex: 1 1 22%;
-            min-width: 22%;
-            margin: 0 1%;
-            padding: 20px;
-            background-color: #f8f9fa;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+        .filter-input-wrap {
+            position: relative;
+            flex: 1 1 260px;
+            max-width: 420px;
         }
-        .beamer-group-title {
-            font-size: 2rem;
-            color: #4a6fa5;
-            margin-bottom: 15px;
-            text-align: center;
-            font-weight: bold;
+
+        .filter-input-icon {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--input-placeholder);
+            pointer-events: none;
         }
-        .beamer-member {
-            font-size: 1.5rem;
-            padding: 10px;
-            margin: 5px 0;
-            background-color: white;
-            border-radius: 5px;
-            display: block;
+
+        .filter-input {
+            padding-left: 2.35rem;
+            padding-right: 2.35rem;
+        }
+
+        .filter-clear-btn {
+            position: absolute;
+            right: 0.45rem;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: var(--text-muted-ivory);
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .filter-clear-btn:hover {
+            background-color: rgba(245, 239, 230, 0.12);
+            color: var(--text-ivory);
+        }
+
+        .filter-status {
+            font-size: 0.92rem;
+            color: var(--text-muted-ivory);
+            font-weight: 700;
+        }
+
+        .filter-status.is-empty {
+            color: var(--accent-amber);
+        }
+
+        /* QR Share Modal */
+        .qr-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            background-color: rgba(12, 20, 28, 0.78);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .qr-modal-dialog {
             width: 100%;
+            max-width: 460px;
+            background-color: var(--bg-base);
+            border: 1px solid var(--surface-border);
+            border-radius: 16px;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
+            overflow: hidden;
+        }
+
+        .qr-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+            background-color: var(--surface-card-header);
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .qr-modal-title {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .qr-modal-close {
+            border: none;
+            background: transparent;
+            color: var(--text-muted-ivory);
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-modal-close:hover {
+            background-color: rgba(245, 239, 230, 0.12);
+            color: var(--text-ivory);
+        }
+
+        .qr-modal-body {
+            padding: 1.35rem;
             text-align: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
-        .group-name-emoji {
-            font-size: 1.5em;
-            margin-right: 10px;
+
+        .qr-code-box {
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 16px;
+            width: min(72vw, 320px);
+            margin: 0 auto 1rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
         }
-        @media (max-width: 768px) {
-            .group-card {
-                max-width: 100%;
+
+        .qr-code-box svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .qr-modal-summary {
+            margin: 0 0 1rem;
+            color: var(--text-muted-ivory);
+            font-size: 0.95rem;
+        }
+
+        /* Floating Control Dock (Fullscreen + Beamer Quick Controls) */
+        .floating-dock {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            z-index: 1050;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem;
+            border-radius: 14px;
+            background-color: rgba(25, 37, 48, 0.86);
+            border: 1px solid var(--surface-border);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            transition: opacity 0.25s ease;
+        }
+
+        .floating-dock .btn {
+            padding: 0.45rem 0.85rem;
+            font-size: 0.9rem;
+            border-radius: 10px;
+        }
+
+        /* =========================================================
+           Beamer Display Mode (Full-Viewport 16:9 Scaled up to 80+)
+           ========================================================= */
+        body.is-beamer {
+            overflow: hidden;
+        }
+
+        body.is-beamer .app-header,
+        body.is-beamer .results-toolbar,
+        body.is-beamer .filter-bar {
+            display: none !important;
+        }
+
+        body.is-beamer .results-section {
+            --beamer-cols: 4;
+            --beamer-member-cols: 1;
+            --beamer-font: 20px;
+            --beamer-gap: 12px;
+            --beamer-pad: 16px;
+
+            max-width: none;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            margin: 0;
+            padding: var(--beamer-pad);
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.is-beamer .groups-grid {
+            flex: 1 1 auto;
+            min-height: 0;
+            grid-template-columns: repeat(var(--beamer-cols), minmax(0, 1fr));
+            grid-auto-rows: minmax(0, 1fr);
+            gap: var(--beamer-gap);
+        }
+
+        body.is-beamer .group-card {
+            min-height: 0;
+            border-radius: 12px;
+            border-color: rgba(245, 239, 230, 0.22);
+        }
+
+        body.is-beamer .group-header {
+            font-size: calc(var(--beamer-font) * 1.18);
+            line-height: 1.2;
+            padding: 0.32em 0.65em;
+            background-color: rgba(47, 158, 111, 0.2);
+            border-bottom-color: rgba(56, 184, 120, 0.32);
+            flex-shrink: 0;
+        }
+
+        body.is-beamer .group-badge {
+            font-size: max(0.7rem, calc(var(--beamer-font) * 0.68));
+            padding: 0.12em 0.5em;
+        }
+
+        body.is-beamer .group-members {
+            min-height: 0;
+            padding: 6px;
+            grid-template-columns: repeat(var(--beamer-member-cols), minmax(0, 1fr));
+            grid-auto-rows: minmax(0, 1fr);
+            gap: 4px 6px;
+            align-content: stretch;
+        }
+
+        body.is-beamer .group-member {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 8px;
+            font-size: var(--beamer-font);
+            font-weight: 700;
+            line-height: 1.2;
+            border-radius: 7px;
+            background-color: rgba(245, 239, 230, 0.085);
+            border-color: rgba(245, 239, 230, 0.14);
+        }
+
+        body.is-beamer .group-member span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        /* Scroll fallback if viewport is narrow/mobile or extreme >100 list */
+        body.is-beamer.is-beamer-scroll {
+            overflow-y: auto;
+        }
+
+        body.is-beamer.is-beamer-scroll .results-section {
+            height: auto;
+            min-height: 100vh;
+            padding-bottom: 4.5rem;
+        }
+
+        body.is-beamer.is-beamer-scroll .groups-grid,
+        body.is-beamer.is-beamer-scroll .group-members {
+            grid-auto-rows: auto;
+        }
+
+        body.is-beamer.is-beamer-scroll .group-member {
+            padding: 6px 10px;
+        }
+
+        /* Subtle auto-dimming dock in Beamer mode so bottom-right card stays legible */
+        body.is-beamer .floating-dock {
+            opacity: 0.28;
+        }
+
+        body.is-beamer .floating-dock:hover,
+        body.is-beamer .floating-dock:focus-within {
+            opacity: 1;
+        }
+
+        @media (max-width: 576px) {
+            .app-header {
+                padding: 0.85rem 1rem 0.25rem;
             }
-            .beamer-group {
-                flex: 1 1 45%;
-                min-width: 45%;
-            }
-        }
-        @media (max-width: 480px) {
-            .beamer-group {
-                flex: 1 1 100%;
-                min-width: 100%;
+            .results-section {
+                padding: 0.75rem 1rem 5rem;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container-fluid">
-        <ul class="nav nav-tabs mt-3" id="myTab" role="tablist">
-            <li class="nav-item" role="presentation">
-                <button class="nav-link active" id="input-tab" data-bs-toggle="tab" data-bs-target="#input" type="button" role="tab">Input</button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="results-tab" data-bs-toggle="tab" data-bs-target="#results" type="button" role="tab">Results</button>
-            </li>
-        </ul>
+    <header class="app-header">
+        <h1 class="app-brand">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+            <span>Group Randomizer</span>
+        </h1>
 
-        <div class="tab-content" id="myTabContent">
-            <div class="tab-pane fade show active" id="input" role="tabpanel">
-                <div class="row mt-4">
-                    <div class="col-md-6 offset-md-3">
-                        <div class="card">
-                            <div class="card-header bg-primary text-white">
-                                <h4>Group Randomizer</h4>
+        <div class="view-tabs" role="tablist" aria-label="Application views">
+            <button type="button" class="view-tab-btn is-active" id="tabSetupBtn" role="tab" aria-selected="true" aria-controls="setupSection">
+                <i class="fa-solid fa-list-check me-1" aria-hidden="true"></i>Setup
+            </button>
+            <button type="button" class="view-tab-btn" id="tabResultsBtn" role="tab" aria-selected="false" aria-controls="resultsSection" disabled>
+                <i class="fa-solid fa-users-viewfinder me-1" aria-hidden="true"></i>Results
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Setup View -->
+        <section id="setupSection" class="setup-wrapper" role="tabpanel" aria-labelledby="tabSetupBtn">
+            <div class="setup-panel">
+                <div class="setup-panel-header">
+                    <h2 class="setup-panel-title">Participant List &amp; Group Count</h2>
+                    <span id="liveSummaryPill" class="status-pill tabular-nums" aria-live="polite">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span id="liveSummaryText">0 participants</span>
+                    </span>
+                </div>
+
+                <div class="setup-panel-body">
+                    <form id="groupForm" novalidate>
+                        <div id="validationBanner" class="validation-banner d-none" role="alert">
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                            <span id="validationMessage"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="namesInput" class="form-label">Enter names (one per line):</label>
+                            <textarea
+                                class="form-control theme-input"
+                                id="namesInput"
+                                rows="10"
+                                placeholder="Alice Williams&#10;Bob Johnson&#10;Charlie Davis&#10;Diana Miller"
+                            ></textarea>
+                        </div>
+
+                        <div class="row align-items-end g-3 mb-4">
+                            <div class="col-12 col-sm-7">
+                                <label for="groupCountInput" class="form-label">Number of groups (2–40):</label>
+                                <div class="count-stepper">
+                                    <button type="button" class="btn btn-theme-secondary stepper-btn" id="minusGroupBtn" aria-label="Decrease number of groups">
+                                        <i class="fa-solid fa-minus" aria-hidden="true"></i>
+                                    </button>
+                                    <input
+                                        type="number"
+                                        class="form-control theme-input"
+                                        id="groupCountInput"
+                                        min="2"
+                                        max="40"
+                                        step="1"
+                                        value="4"
+                                        aria-label="Number of groups"
+                                    >
+                                    <button type="button" class="btn btn-theme-secondary stepper-btn" id="plusGroupBtn" aria-label="Increase number of groups">
+                                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                                    </button>
+                                </div>
                             </div>
-                            <div class="card-body">
-                                <form id="groupForm">
-                                    <div class="mb-3">
-                                        <label for="names" class="form-label">Enter names (one per line):</label>
-                                        <textarea class="form-control" id="names" rows="10" placeholder="John Doe&#10;Jane Smith&#10;Bob Johnson&#10;Alice Williams"></textarea>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="groupCount" class="form-label">Number of groups:</label>
-                                        <input type="number" class="form-control" id="groupCount" min="2" max="20" value="4">
-                                    </div>
-                                    <button type="submit" class="btn btn-primary w-100">Randomize Groups</button>
-                                </form>
+                            <div class="col-12 col-sm-5 text-sm-end">
+                                <button type="button" class="btn btn-theme-secondary w-100" id="clearNamesBtn" aria-label="Clear participant names">
+                                    <i class="fa-solid fa-eraser me-1" aria-hidden="true"></i>Clear List
+                                </button>
                             </div>
                         </div>
-                    </div>
+
+                        <button type="submit" class="btn btn-theme-primary w-100 py-2 fs-5">
+                            <i class="fa-solid fa-shuffle me-2" aria-hidden="true"></i>Randomize Groups
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results & Beamer View -->
+        <section id="resultsSection" class="results-section d-none" role="tabpanel" aria-labelledby="tabResultsBtn">
+            <div class="results-toolbar">
+                <div class="results-heading-group">
+                    <h2 class="results-title">Randomized Groups</h2>
+                    <span id="resultsSummaryBadge" class="status-pill is-ready tabular-nums">
+                        <i class="fa-solid fa-users" aria-hidden="true"></i>
+                        <span id="resultsSummaryText"></span>
+                    </span>
+                </div>
+
+                <div class="results-actions">
+                    <button type="button" id="reshuffleBtn" class="btn btn-theme-secondary" aria-label="Re-shuffle current participants">
+                        <i class="fa-solid fa-shuffle me-1" aria-hidden="true"></i>Re-shuffle
+                    </button>
+                    <button type="button" id="shareQrBtn" class="btn btn-theme-secondary" aria-label="Show QR code to share on mobile">
+                        <i class="fa-solid fa-qrcode me-1" aria-hidden="true"></i>QR Code
+                    </button>
+                    <button type="button" id="enterBeamerBtn" class="btn btn-theme-primary" aria-label="Switch to large Beamer display">
+                        <i class="fa-solid fa-display me-1" aria-hidden="true"></i>Beamer View
+                    </button>
+                    <button type="button" id="backToSetupBtn" class="btn btn-theme-secondary" aria-label="Back to participant setup">
+                        <i class="fa-solid fa-pen-to-square me-1" aria-hidden="true"></i>Edit Input
+                    </button>
                 </div>
             </div>
 
-            <div class="tab-pane fade" id="results" role="tabpanel">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h2>Randomized Groups</h2>
-                    <div>
-                        <button id="beamerViewBtn" class="btn btn-outline-secondary me-2">Beamer View</button>
-                        <button id="backToInput" class="btn btn-outline-primary">Back to Input</button>
-                    </div>
+            <div class="filter-bar">
+                <div class="filter-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass filter-input-icon" aria-hidden="true"></i>
+                    <input
+                        type="search"
+                        id="memberFilterInput"
+                        class="form-control theme-input filter-input"
+                        placeholder="Find my name..."
+                        aria-label="Filter groups by participant name"
+                        autocomplete="off"
+                    >
+                    <button type="button" id="clearFilterBtn" class="filter-clear-btn d-none" aria-label="Clear name filter">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
                 </div>
+                <span id="filterStatusText" class="filter-status tabular-nums" aria-live="polite"></span>
+            </div>
 
-                <div id="normalView" class="group-display">
-                    <!-- Groups will be inserted here by JavaScript -->
-                </div>
+            <div id="groupsGrid" class="groups-grid" aria-live="polite"></div>
+        </section>
+    </main>
 
-                <div id="beamerView" class="beamer-view d-none">
-                    <!-- Beamer view will be inserted here by JavaScript -->
+    <!-- Floating Quick-Action Dock -->
+    <div class="floating-dock" role="toolbar" aria-label="Display controls">
+        <button type="button" id="beamerQrBtn" class="btn btn-theme-secondary d-none" aria-label="Show QR code to share on mobile">
+            <i class="fa-solid fa-qrcode me-1" aria-hidden="true"></i>QR Code
+        </button>
+        <button type="button" id="beamerReshuffleBtn" class="btn btn-theme-secondary d-none" aria-label="Re-shuffle groups">
+            <i class="fa-solid fa-shuffle me-1" aria-hidden="true"></i>Re-shuffle
+        </button>
+        <button type="button" id="exitBeamerBtn" class="btn btn-theme-secondary d-none" aria-label="Exit Beamer view">
+            <i class="fa-solid fa-table-cells-large me-1" aria-hidden="true"></i>Normal View
+        </button>
+        <button type="button" id="fullscreenBtn" class="btn btn-theme-primary" aria-label="Enter fullscreen">
+            <i id="fullscreenIcon" class="fa-solid fa-expand me-1" aria-hidden="true"></i><span id="fullscreenLabel">Fullscreen</span>
+        </button>
+    </div>
+
+    <!-- QR Share Modal -->
+    <div id="qrModal" class="qr-modal-backdrop d-none" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+        <div class="qr-modal-dialog">
+            <div class="qr-modal-header">
+                <h2 id="qrModalTitle" class="qr-modal-title">
+                    <i class="fa-solid fa-qrcode me-2" aria-hidden="true"></i>Scan for Mobile View
+                </h2>
+                <button type="button" id="closeQrModalBtn" class="qr-modal-close" aria-label="Close QR code dialog">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="qr-modal-body">
+                <div id="qrCodeBox" class="qr-code-box" aria-label="QR code linking to these groups"></div>
+                <p id="qrModalSummary" class="qr-modal-summary tabular-nums"></p>
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="button" id="copyShareLinkBtn" class="btn btn-theme-primary">
+                        <i class="fa-solid fa-copy me-1" aria-hidden="true"></i><span id="copyShareLinkLabel">Copy Link</span>
+                    </button>
+                    <button type="button" id="doneQrModalBtn" class="btn btn-theme-secondary">Close</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <button id="fullscreenBtn" class="btn btn-primary fullscreen-btn">Fullscreen</button>
-
-    <!-- Bootstrap JS Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 
     <script>
-        // Animal names with emojis for groups
-        const animalGroups = [
-            { name: 'Fox', emoji: '🦊' },
-            { name: 'Penguin', emoji: '🐧' },
-            { name: 'Eagle', emoji: '🦅' },
-            { name: 'Lion', emoji: '🦁' },
-            { name: 'Gnu', emoji: '🦒' },
-            { name: 'Owl', emoji: '🦉' },
-            { name: 'Tiger', emoji: '🐅' },
-            { name: 'Bear', emoji: '🐻' },
-            { name: 'Wolf', emoji: '🐺' },
-            { name: 'Shark', emoji: '🦈' },
-            { name: 'Hawk', emoji: '🦅' },
-            { name: 'Zebra', emoji: '🦓' },
-            { name: 'Koala', emoji: '🐨' },
-            { name: 'Raven', emoji: '🐦' },
-            { name: 'Jaguar', emoji: '🐆' },
-            { name: 'Cheetah', emoji: '🐆' },
-            { name: 'Moose', emoji: '🦌' },
-            { name: 'Otter', emoji: '🦦' },
-            { name: 'Viper', emoji: '🐍' },
-            { name: 'Hedgehog', emoji: '🦔' },
-            { name: 'Badger', emoji: '🦡' },
-            { name: 'Dolphin', emoji: '🐬' },
-            { name: 'Falcon', emoji: '🦅' },
-            { name: 'Gorilla', emoji: '🦍' },
-            { name: 'Hyena', emoji: '🦊' },
-            { name: 'Leopard', emoji: '🐆' },
-            { name: 'Mantis', emoji: '🦗' },
-            { name: 'Narwhal', emoji: '🐋' },
-            { name: 'Orangutan', emoji: '🦧' },
-            { name: 'Panda', emoji: '🐼' },
-            { name: 'Quokka', emoji: '🦘' },
-            { name: 'Rhino', emoji: '🦏' },
-            { name: 'Sloth', emoji: '🦥' },
-            { name: 'Toucan', emoji: '🦜' },
-            { name: 'Duck', emoji: '🦆' },
-            { name: 'Vulture', emoji: '🦅' },
-            { name: 'Wombat', emoji: '🦨' },
-            { name: 'Squirrel', emoji: '🐿️' },
-            { name: 'Yak', emoji: '🐃' },
-            { name: 'Fido', emoji: '🐶' }
-        ];
+        (function () {
+            const MIN_GROUPS = 2;
+            const MAX_GROUPS = 40;
+            const CANONICAL_URL = "https://www.itec.aau.at/~mlux/tools/groups.html";
 
-        document.addEventListener('DOMContentLoaded', function() {
-            const groupForm = document.getElementById('groupForm');
-            const namesTextarea = document.getElementById('names');
-            const groupCountInput = document.getElementById('groupCount');
-            const normalView = document.getElementById('normalView');
-            const beamerView = document.getElementById('beamerView');
-            const beamerViewBtn = document.getElementById('beamerViewBtn');
-            const backToInput = document.getElementById('backToInput');
-            const fullscreenBtn = document.getElementById('fullscreenBtn');
+            // 40 distinct animal species with 40 unique emojis
+            const ANIMAL_GROUPS = [
+                { name: "Fox", emoji: "🦊" },
+                { name: "Penguin", emoji: "🐧" },
+                { name: "Eagle", emoji: "🦅" },
+                { name: "Lion", emoji: "🦁" },
+                { name: "Giraffe", emoji: "🦒" },
+                { name: "Owl", emoji: "🦉" },
+                { name: "Tiger", emoji: "🐅" },
+                { name: "Bear", emoji: "🐻" },
+                { name: "Wolf", emoji: "🐺" },
+                { name: "Shark", emoji: "🦈" },
+                { name: "Flamingo", emoji: "🦩" },
+                { name: "Zebra", emoji: "🦓" },
+                { name: "Koala", emoji: "🐨" },
+                { name: "Peacock", emoji: "🦚" },
+                { name: "Leopard", emoji: "🐆" },
+                { name: "Elephant", emoji: "🐘" },
+                { name: "Stag", emoji: "🦌" },
+                { name: "Otter", emoji: "🦦" },
+                { name: "Viper", emoji: "🐍" },
+                { name: "Hedgehog", emoji: "🦔" },
+                { name: "Badger", emoji: "🦡" },
+                { name: "Dolphin", emoji: "🐬" },
+                { name: "Octopus", emoji: "🐙" },
+                { name: "Gorilla", emoji: "🦍" },
+                { name: "Crocodile", emoji: "🐊" },
+                { name: "Turtle", emoji: "🐢" },
+                { name: "Butterfly", emoji: "🦋" },
+                { name: "Whale", emoji: "🐋" },
+                { name: "Orangutan", emoji: "🦧" },
+                { name: "Panda", emoji: "🐼" },
+                { name: "Kangaroo", emoji: "🦘" },
+                { name: "Rhino", emoji: "🦏" },
+                { name: "Sloth", emoji: "🦥" },
+                { name: "Parrot", emoji: "🦜" },
+                { name: "Duck", emoji: "🦆" },
+                { name: "Swan", emoji: "🦢" },
+                { name: "Camel", emoji: "🐪" },
+                { name: "Squirrel", emoji: "🐿️" },
+                { name: "Yak", emoji: "🐃" },
+                { name: "Llama", emoji: "🦙" }
+            ];
 
-            // Form submission
-            groupForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const names = namesTextarea.value.split('\n').filter(name => name.trim() !== '');
-                const groupCount = parseInt(groupCountInput.value);
+            let viewState = "setup"; // "setup" | "results" | "beamer"
+            let currentParticipants = [];
+            let currentGroupCount = 4;
+            let currentGroups = [];
+            let currentShareUrl = "";
+            let resizeRafId = null;
 
-                if (names.length < groupCount) {
-                    alert('You need at least as many names as groups!');
+            // DOM references
+            const tabSetupBtn = document.getElementById("tabSetupBtn");
+            const tabResultsBtn = document.getElementById("tabResultsBtn");
+            const setupSection = document.getElementById("setupSection");
+            const resultsSection = document.getElementById("resultsSection");
+            const groupForm = document.getElementById("groupForm");
+            const namesInput = document.getElementById("namesInput");
+            const groupCountInput = document.getElementById("groupCountInput");
+            const minusGroupBtn = document.getElementById("minusGroupBtn");
+            const plusGroupBtn = document.getElementById("plusGroupBtn");
+            const clearNamesBtn = document.getElementById("clearNamesBtn");
+            const liveSummaryPill = document.getElementById("liveSummaryPill");
+            const liveSummaryText = document.getElementById("liveSummaryText");
+            const validationBanner = document.getElementById("validationBanner");
+            const validationMessage = document.getElementById("validationMessage");
+            const resultsSummaryText = document.getElementById("resultsSummaryText");
+            const groupsGrid = document.getElementById("groupsGrid");
+            const reshuffleBtn = document.getElementById("reshuffleBtn");
+            const shareQrBtn = document.getElementById("shareQrBtn");
+            const enterBeamerBtn = document.getElementById("enterBeamerBtn");
+            const backToSetupBtn = document.getElementById("backToSetupBtn");
+            const memberFilterInput = document.getElementById("memberFilterInput");
+            const clearFilterBtn = document.getElementById("clearFilterBtn");
+            const filterStatusText = document.getElementById("filterStatusText");
+            const beamerQrBtn = document.getElementById("beamerQrBtn");
+            const beamerReshuffleBtn = document.getElementById("beamerReshuffleBtn");
+            const exitBeamerBtn = document.getElementById("exitBeamerBtn");
+            const fullscreenBtn = document.getElementById("fullscreenBtn");
+            const fullscreenIcon = document.getElementById("fullscreenIcon");
+            const fullscreenLabel = document.getElementById("fullscreenLabel");
+            const qrModal = document.getElementById("qrModal");
+            const qrCodeBox = document.getElementById("qrCodeBox");
+            const qrModalSummary = document.getElementById("qrModalSummary");
+            const closeQrModalBtn = document.getElementById("closeQrModalBtn");
+            const doneQrModalBtn = document.getElementById("doneQrModalBtn");
+            const copyShareLinkBtn = document.getElementById("copyShareLinkBtn");
+            const copyShareLinkLabel = document.getElementById("copyShareLinkLabel");
+
+            // Unbiased Fisher-Yates shuffle
+            function shuffleArray(items) {
+                const copy = items.slice();
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    const temp = copy[i];
+                    copy[i] = copy[j];
+                    copy[j] = temp;
+                }
+                return copy;
+            }
+
+            function parseNames() {
+                return namesInput.value
+                    .split(/\r?\n/)
+                    .map(function (line) { return line.trim(); })
+                    .filter(function (line) { return line.length > 0; });
+            }
+
+            function parseGroupCount() {
+                const raw = groupCountInput.value.trim();
+                if (!/^\d+$/.test(raw)) return null;
+                const num = Number.parseInt(raw, 10);
+                if (num < MIN_GROUPS || num > MAX_GROUPS) return null;
+                return num;
+            }
+
+            function formatDistributionSummary(personCount, groupCount) {
+                const base = Math.floor(personCount / groupCount);
+                const rem = personCount % groupCount;
+                const peopleLabel = personCount === 1 ? "1 person" : personCount + " people";
+                if (rem === 0) {
+                    return peopleLabel + " · " + groupCount + " groups of " + base;
+                }
+                return peopleLabel + " · " + groupCount + " groups (" + base + "–" + (base + 1) + " each)";
+            }
+
+            function showValidationError(msg) {
+                validationMessage.textContent = msg;
+                validationBanner.classList.remove("d-none");
+            }
+
+            function clearValidationError() {
+                validationMessage.textContent = "";
+                validationBanner.classList.add("d-none");
+            }
+
+            function updateLivePreview() {
+                const names = parseNames();
+                const count = parseGroupCount();
+                const n = names.length;
+
+                liveSummaryPill.classList.remove("is-ready", "is-warn");
+
+                if (n === 0) {
+                    liveSummaryPill.querySelector("i").className = "fa-solid fa-circle-info";
+                    liveSummaryText.textContent = "0 participants";
                     return;
                 }
 
-                if (groupCount < 2) {
-                    alert('Please select at least 2 groups');
+                if (count === null) {
+                    liveSummaryPill.classList.add("is-warn");
+                    liveSummaryPill.querySelector("i").className = "fa-solid fa-triangle-exclamation";
+                    liveSummaryText.textContent = n + (n === 1 ? " person" : " people") + " · enter 2–40 groups";
                     return;
                 }
 
-                const groups = randomizeGroups(names, groupCount);
-                displayGroups(groups);
-
-                // Switch to results tab
-                const resultsTab = new bootstrap.Tab(document.getElementById('results-tab'));
-                resultsTab.show();
-            });
-
-            // Toggle between normal and beamer view
-            beamerViewBtn.addEventListener('click', function() {
-                normalView.classList.toggle('d-none');
-                beamerView.classList.toggle('d-none');
-
-                if (beamerView.classList.contains('d-none')) {
-                    beamerViewBtn.textContent = 'Beamer View';
-                } else {
-                    beamerViewBtn.textContent = 'Normal View';
+                if (n < count) {
+                    liveSummaryPill.classList.add("is-warn");
+                    liveSummaryPill.querySelector("i").className = "fa-solid fa-triangle-exclamation";
+                    liveSummaryText.textContent = n + " entered · need at least " + count;
+                    return;
                 }
-            });
 
-            // Back to input button
-            backToInput.addEventListener('click', function() {
-                const inputTab = new bootstrap.Tab(document.getElementById('input-tab'));
-                inputTab.show();
-            });
+                liveSummaryPill.classList.add("is-ready");
+                liveSummaryPill.querySelector("i").className = "fa-solid fa-circle-check";
+                liveSummaryText.textContent = formatDistributionSummary(n, count);
+                clearValidationError();
+            }
 
-            // Fullscreen button
-            fullscreenBtn.addEventListener('click', function() {
-                if (!document.fullscreenElement) {
-                    document.documentElement.requestFullscreen().catch(err => {
-                        console.error(`Error attempting to enable full-screen mode: ${err.message}`);
-                    });
-                } else {
-                    document.exitFullscreen();
-                }
-            });
-
-            // Randomize groups function
-            function randomizeGroups(names, groupCount) {
-                // Shuffle the names array
-                const shuffledNames = [...names].sort(() => Math.random() - 0.5);
-
-                // Create a shuffled copy of animal groups
-                const shuffledAnimalGroups = [...animalGroups].sort(() => Math.random() - 0.5);
-
-                // Create groups with equal distribution
-                const groups = [];
+            function buildRandomizedGroups(names, groupCount) {
+                const shuffledNames = shuffleArray(names);
+                const animalIndices = ANIMAL_GROUPS.map(function (_, idx) { return idx; });
+                const shuffledAnimalIndices = shuffleArray(animalIndices);
                 const baseSize = Math.floor(shuffledNames.length / groupCount);
                 let remaining = shuffledNames.length % groupCount;
 
-                let index = 0;
+                const groups = [];
+                let offset = 0;
 
                 for (let i = 0; i < groupCount; i++) {
-                    // Determine the size of this group
-                    let groupSize = baseSize;
-                    if (remaining > 0) {
-                        groupSize++;
-                        remaining--;
-                    }
+                    const size = baseSize + (remaining > 0 ? 1 : 0);
+                    if (remaining > 0) remaining--;
 
-                    // Get the group members
-                    const groupMembers = shuffledNames.slice(index, index + groupSize);
-                    index += groupSize;
-
-                    // Get the group info
-                    const groupInfo = shuffledAnimalGroups[i % shuffledAnimalGroups.length];
-
+                    const animalIndex = shuffledAnimalIndices[i % shuffledAnimalIndices.length];
+                    const animal = ANIMAL_GROUPS[animalIndex];
                     groups.push({
-                        name: groupInfo.name,
-                        emoji: groupInfo.emoji,
-                        members: groupMembers
+                        animalIndex: animalIndex,
+                        name: animal.name,
+                        emoji: animal.emoji,
+                        members: shuffledNames.slice(offset, offset + size)
                     });
+                    offset += size;
                 }
 
                 return groups;
             }
 
-            // Display groups function
-            function displayGroups(groups) {
-                // Clear previous content
-                normalView.innerHTML = '';
-                beamerView.innerHTML = '';
+            // Base64URL & deflate-raw helpers for compact QR URL hashes
+            function toBase64Url(bytes) {
+                let binary = "";
+                for (let i = 0; i < bytes.length; i++) {
+                    binary += String.fromCharCode(bytes[i]);
+                }
+                return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+            }
 
-                // Create normal view
-                groups.forEach(group => {
-                    const groupCard = document.createElement('div');
-                    groupCard.className = 'group-card';
+            function fromBase64Url(str) {
+                const padded = str.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((str.length + 3) % 4);
+                const binary = atob(padded);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) {
+                    bytes[i] = binary.charCodeAt(i);
+                }
+                return bytes;
+            }
 
-                    const groupHeader = document.createElement('div');
-                    groupHeader.className = 'group-header';
+            async function streamTransform(bytes, stream) {
+                const writer = stream.writable.getWriter();
+                writer.write(bytes);
+                writer.close();
+                const buffer = await new Response(stream.readable).arrayBuffer();
+                return new Uint8Array(buffer);
+            }
 
-                    const emojiSpan = document.createElement('span');
-                    emojiSpan.className = 'group-name-emoji';
-                    emojiSpan.textContent = group.emoji;
-
-                    const nameSpan = document.createElement('span');
-                    nameSpan.textContent = group.name;
-
-                    groupHeader.appendChild(emojiSpan);
-                    groupHeader.appendChild(nameSpan);
-
-                    const groupBody = document.createElement('div');
-                    groupBody.className = 'group-body';
-
-                    group.members.forEach(member => {
-                        const memberDiv = document.createElement('div');
-                        memberDiv.className = 'group-member';
-                        memberDiv.textContent = member;
-                        groupBody.appendChild(memberDiv);
-                    });
-
-                    groupCard.appendChild(groupHeader);
-                    groupCard.appendChild(groupBody);
-                    normalView.appendChild(groupCard);
+            async function encodeGroupsToShareUrl(groups) {
+                const payload = groups.map(function (g) {
+                    return [g.animalIndex].concat(g.members);
                 });
+                const rawBytes = new TextEncoder().encode(JSON.stringify(payload));
 
-                // Create beamer view with up to 4 groups per row
-                let currentRow = null;
-                groups.forEach((group, index) => {
-                    // Start a new row every 4 groups
-                    if (index % 4 === 0) {
-                        currentRow = document.createElement('div');
-                        currentRow.className = 'beamer-group-row';
-                        beamerView.appendChild(currentRow);
+                let hash;
+                if (typeof CompressionStream === "function") {
+                    const compressed = await streamTransform(rawBytes, new CompressionStream("deflate-raw"));
+                    hash = "#g=" + toBase64Url(compressed);
+                } else {
+                    hash = "#r=" + toBase64Url(rawBytes);
+                }
+
+                const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+                const baseUrl = isHttp ? window.location.href.split("#")[0] : CANONICAL_URL;
+                return baseUrl + hash;
+            }
+
+            async function decodeGroupsFromHash(hash) {
+                if (!hash || (!hash.startsWith("#g=") && !hash.startsWith("#r="))) {
+                    return null;
+                }
+                try {
+                    const isCompressed = hash.startsWith("#g=");
+                    const encoded = hash.slice(3);
+                    if (!encoded) return null;
+
+                    let bytes = fromBase64Url(encoded);
+                    if (isCompressed) {
+                        if (typeof DecompressionStream !== "function") return null;
+                        bytes = await streamTransform(bytes, new DecompressionStream("deflate-raw"));
                     }
 
-                    const groupDiv = document.createElement('div');
-                    groupDiv.className = 'beamer-group';
+                    const parsed = JSON.parse(new TextDecoder().decode(bytes));
+                    if (!Array.isArray(parsed) || parsed.length < 1) return null;
 
-                    const groupTitle = document.createElement('h2');
-                    groupTitle.className = 'beamer-group-title';
+                    const groups = [];
+                    const participants = [];
 
-                    const emojiSpan = document.createElement('span');
-                    emojiSpan.className = 'group-name-emoji';
+                    for (let i = 0; i < parsed.length; i++) {
+                        const entry = parsed[i];
+                        if (!Array.isArray(entry) || entry.length < 2) return null;
+
+                        const rawIndex = Number(entry[0]);
+                        const animalIndex = Number.isInteger(rawIndex) && rawIndex >= 0 && rawIndex < ANIMAL_GROUPS.length
+                            ? rawIndex
+                            : i % ANIMAL_GROUPS.length;
+                        const animal = ANIMAL_GROUPS[animalIndex];
+
+                        const members = [];
+                        for (let m = 1; m < entry.length; m++) {
+                            const name = String(entry[m]).trim();
+                            if (name.length > 0) {
+                                members.push(name);
+                                participants.push(name);
+                            }
+                        }
+                        if (members.length === 0) continue;
+
+                        groups.push({
+                            animalIndex: animalIndex,
+                            name: animal.name,
+                            emoji: animal.emoji,
+                            members: members
+                        });
+                    }
+
+                    if (groups.length === 0 || participants.length === 0) return null;
+                    return { groups: groups, participants: participants };
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            function renderGroups(groups) {
+                groupsGrid.innerHTML = "";
+                const fragment = document.createDocumentFragment();
+
+                for (let i = 0; i < groups.length; i++) {
+                    const group = groups[i];
+
+                    const card = document.createElement("article");
+                    card.className = "group-card";
+
+                    const header = document.createElement("h3");
+                    header.className = "group-header";
+
+                    const titleWrap = document.createElement("span");
+                    titleWrap.className = "group-header-title";
+
+                    const emojiSpan = document.createElement("span");
+                    emojiSpan.className = "group-emoji";
+                    emojiSpan.setAttribute("aria-hidden", "true");
                     emojiSpan.textContent = group.emoji;
 
-                    const nameSpan = document.createElement('span');
+                    const nameSpan = document.createElement("span");
+                    nameSpan.className = "group-name";
                     nameSpan.textContent = group.name;
 
-                    groupTitle.appendChild(emojiSpan);
-                    groupTitle.appendChild(nameSpan);
+                    titleWrap.appendChild(emojiSpan);
+                    titleWrap.appendChild(nameSpan);
 
-                    groupDiv.appendChild(groupTitle);
+                    const badgeSpan = document.createElement("span");
+                    badgeSpan.className = "group-badge";
+                    badgeSpan.setAttribute("aria-label", group.members.length + " members");
+                    badgeSpan.textContent = String(group.members.length);
 
-                    group.members.forEach(member => {
-                        const memberDiv = document.createElement('div');
-                        memberDiv.className = 'beamer-member';
-                        memberDiv.textContent = member;
-                        groupDiv.appendChild(memberDiv);
-                    });
+                    header.appendChild(titleWrap);
+                    header.appendChild(badgeSpan);
 
-                    currentRow.appendChild(groupDiv);
-                });
+                    const list = document.createElement("ul");
+                    list.className = "group-members";
+
+                    for (let m = 0; m < group.members.length; m++) {
+                        const item = document.createElement("li");
+                        item.className = "group-member";
+                        item.title = group.members[m];
+
+                        const textSpan = document.createElement("span");
+                        textSpan.textContent = group.members[m];
+                        item.appendChild(textSpan);
+
+                        list.appendChild(item);
+                    }
+
+                    card.appendChild(header);
+                    card.appendChild(list);
+                    fragment.appendChild(card);
+                }
+
+                groupsGrid.appendChild(fragment);
+                resultsSummaryText.textContent = formatDistributionSummary(currentParticipants.length, groups.length);
+                applyMemberFilter();
             }
-        });
+
+            function applyMemberFilter() {
+                const query = memberFilterInput.value.trim().toLowerCase();
+                clearFilterBtn.classList.toggle("d-none", query.length === 0);
+
+                const cards = groupsGrid.querySelectorAll(".group-card");
+                if (query.length === 0) {
+                    for (let i = 0; i < cards.length; i++) {
+                        cards[i].classList.remove("is-filtered-out");
+                        const items = cards[i].querySelectorAll(".group-member");
+                        for (let m = 0; m < items.length; m++) {
+                            items[m].classList.remove("is-match", "is-dimmed");
+                        }
+                    }
+                    filterStatusText.classList.remove("is-empty");
+                    filterStatusText.textContent = "";
+                    return;
+                }
+
+                let matchCount = 0;
+                const matchedGroups = [];
+
+                for (let i = 0; i < cards.length; i++) {
+                    const card = cards[i];
+                    const items = card.querySelectorAll(".group-member");
+                    let cardHasMatch = false;
+
+                    for (let m = 0; m < items.length; m++) {
+                        const text = items[m].textContent.toLowerCase();
+                        if (text.indexOf(query) !== -1) {
+                            cardHasMatch = true;
+                            matchCount++;
+                            items[m].classList.add("is-match");
+                            items[m].classList.remove("is-dimmed");
+                        } else {
+                            items[m].classList.remove("is-match");
+                            items[m].classList.add("is-dimmed");
+                        }
+                    }
+
+                    card.classList.toggle("is-filtered-out", !cardHasMatch);
+                    if (cardHasMatch) {
+                        const group = currentGroups[i];
+                        if (group) matchedGroups.push(group.emoji + " " + group.name);
+                    }
+                }
+
+                if (matchCount === 0) {
+                    filterStatusText.classList.add("is-empty");
+                    filterStatusText.textContent = "No matching name found";
+                } else {
+                    filterStatusText.classList.remove("is-empty");
+                    const label = matchCount === 1 ? "1 match" : matchCount + " matches";
+                    filterStatusText.textContent = label + " · " + matchedGroups.join(", ");
+                }
+            }
+
+            // Compute optimal Beamer grid columns, member sub-columns, and font size
+            // so up to 80+ people fit cleanly onto a 16:9 / 16:10 projector without scrolling.
+            function applyBeamerLayout() {
+                if (viewState !== "beamer" || currentGroups.length === 0) return;
+
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+                const G = currentGroups.length;
+
+                let maxMembers = 1;
+                let maxNameChars = 10;
+                for (let i = 0; i < G; i++) {
+                    const members = currentGroups[i].members;
+                    if (members.length > maxMembers) maxMembers = members.length;
+                    for (let m = 0; m < members.length; m++) {
+                        if (members[m].length > maxNameChars) {
+                            maxNameChars = members[m].length;
+                        }
+                    }
+                }
+                const effectiveChars = Math.max(10, Math.min(24, maxNameChars));
+
+                // Narrow mobile screens use clean vertical scroll
+                if (vw < 640 || vh < 440) {
+                    document.body.classList.add("is-beamer-scroll");
+                    resultsSection.style.setProperty("--beamer-cols", vw < 460 ? "1" : "2");
+                    resultsSection.style.setProperty("--beamer-member-cols", "1");
+                    resultsSection.style.setProperty("--beamer-font", "15px");
+                    resultsSection.style.setProperty("--beamer-gap", "10px");
+                    resultsSection.style.setProperty("--beamer-pad", "12px");
+                    return;
+                }
+
+                const maxOuterCols = Math.min(G, 8);
+                const maxInnerCols = Math.min(maxMembers, 3);
+
+                let bestScore = -1;
+                let bestFont = 14;
+                let bestGCols = Math.min(G, 4);
+                let bestMCols = 1;
+                let bestGap = 12;
+                let bestPad = 16;
+
+                for (let gCols = 1; gCols <= maxOuterCols; gCols++) {
+                    const gRows = Math.ceil(G / gCols);
+                    const pad = gRows >= 4 ? 12 : 16;
+                    const gap = gRows >= 4 ? 10 : 14;
+
+                    const cardW = (vw - pad * 2 - gap * (gCols - 1)) / gCols;
+                    const cardH = (vh - pad * 2 - gap * (gRows - 1)) / gRows;
+                    if (cardW < 120 || cardH < 90) continue;
+
+                    const fontByHeaderW = (cardW - 42) / 9.0;
+
+                    for (let mCols = 1; mCols <= maxInnerCols; mCols++) {
+                        const mRows = Math.ceil(maxMembers / mCols);
+                        const cellW = (cardW - 12 - (mCols - 1) * 6) / mCols;
+                        if (cellW < 85) continue;
+
+                        const fontByW = (cellW - 16) / (effectiveChars * 0.56);
+                        const fontByH = (cardH - 10 - 10 * mRows) / (2.18 + 1.25 * mRows);
+                        const rawFont = Math.min(fontByW, fontByH, fontByHeaderW);
+
+                        // Prefer balanced grids and single-column lists when font sizes tie
+                        const fillRatio = G / (gCols * gRows);
+                        const singleColBonus = mCols === 1 ? 1.03 : 1.0;
+                        const score = rawFont * (0.9 + 0.1 * fillRatio) * singleColBonus;
+
+                        if (score > bestScore) {
+                            bestScore = score;
+                            bestFont = rawFont;
+                            bestGCols = gCols;
+                            bestMCols = mCols;
+                            bestGap = gap;
+                            bestPad = pad;
+                        }
+                    }
+                }
+
+                if (bestFont < 12.5) {
+                    document.body.classList.add("is-beamer-scroll");
+                    resultsSection.style.setProperty("--beamer-font", "13.5px");
+                } else {
+                    document.body.classList.remove("is-beamer-scroll");
+                    const clampedFont = Math.max(12.5, Math.min(34, bestFont));
+                    resultsSection.style.setProperty("--beamer-font", clampedFont.toFixed(1) + "px");
+                }
+
+                resultsSection.style.setProperty("--beamer-cols", String(bestGCols));
+                resultsSection.style.setProperty("--beamer-member-cols", String(bestMCols));
+                resultsSection.style.setProperty("--beamer-gap", bestGap + "px");
+                resultsSection.style.setProperty("--beamer-pad", bestPad + "px");
+            }
+
+            function setViewState(nextState) {
+                viewState = nextState;
+
+                const isSetup = nextState === "setup";
+                const isBeamer = nextState === "beamer";
+
+                setupSection.classList.toggle("d-none", !isSetup);
+                resultsSection.classList.toggle("d-none", isSetup);
+
+                document.body.classList.toggle("is-beamer", isBeamer);
+                if (!isBeamer) {
+                    document.body.classList.remove("is-beamer-scroll");
+                }
+
+                tabSetupBtn.classList.toggle("is-active", isSetup);
+                tabSetupBtn.setAttribute("aria-selected", String(isSetup));
+
+                tabResultsBtn.classList.toggle("is-active", !isSetup);
+                tabResultsBtn.setAttribute("aria-selected", String(!isSetup));
+                tabResultsBtn.disabled = currentGroups.length === 0;
+
+                beamerQrBtn.classList.toggle("d-none", !isBeamer);
+                beamerReshuffleBtn.classList.toggle("d-none", !isBeamer);
+                exitBeamerBtn.classList.toggle("d-none", !isBeamer);
+
+                if (isBeamer) {
+                    applyBeamerLayout();
+                } else if (nextState === "results") {
+                    applyMemberFilter();
+                }
+            }
+
+            function generateAndDisplay(targetView) {
+                const names = parseNames();
+                const groupCount = parseGroupCount();
+
+                if (groupCount === null) {
+                    showValidationError("Please choose between " + MIN_GROUPS + " and " + MAX_GROUPS + " groups.");
+                    groupCountInput.focus();
+                    return;
+                }
+
+                if (names.length < groupCount) {
+                    showValidationError(
+                        "Please enter at least " + groupCount + " names (currently " + names.length + ")."
+                    );
+                    namesInput.focus();
+                    return;
+                }
+
+                clearValidationError();
+                currentParticipants = names;
+                currentGroupCount = groupCount;
+                currentGroups = buildRandomizedGroups(names, groupCount);
+                renderGroups(currentGroups);
+                setViewState(targetView);
+            }
+
+            function reshuffleCurrent() {
+                if (currentParticipants.length < currentGroupCount) return;
+                currentGroups = buildRandomizedGroups(currentParticipants, currentGroupCount);
+                renderGroups(currentGroups);
+                if (viewState === "beamer") {
+                    applyBeamerLayout();
+                }
+            }
+
+            function adjustGroupCount(delta) {
+                const current = parseGroupCount();
+                const base = current === null ? 4 : current;
+                const next = Math.max(MIN_GROUPS, Math.min(MAX_GROUPS, base + delta));
+                groupCountInput.value = String(next);
+                updateLivePreview();
+            }
+
+            function syncFullscreenButton() {
+                const isFs = Boolean(document.fullscreenElement);
+                fullscreenBtn.setAttribute("aria-label", isFs ? "Exit fullscreen" : "Enter fullscreen");
+                fullscreenIcon.className = isFs ? "fa-solid fa-compress me-1" : "fa-solid fa-expand me-1";
+                fullscreenLabel.textContent = isFs ? "Exit Fullscreen" : "Fullscreen";
+            }
+
+            function toggleFullscreen() {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(function () {
+                        // Fullscreen request blocked by browser policy
+                    });
+                } else if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+
+            async function openQrModal() {
+                if (currentGroups.length === 0) return;
+
+                try {
+                    currentShareUrl = await encodeGroupsToShareUrl(currentGroups);
+                } catch (_) {
+                    return;
+                }
+
+                qrCodeBox.innerHTML = "";
+                if (typeof window.qrcode === "function") {
+                    const qr = window.qrcode(0, "L");
+                    qr.addData(currentShareUrl, "Byte");
+                    qr.make();
+                    qrCodeBox.innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
+                } else {
+                    qrCodeBox.textContent = "QR generator unavailable offline. Use Copy Link below.";
+                    qrCodeBox.style.color = "#233342";
+                }
+
+                qrModalSummary.textContent =
+                    formatDistributionSummary(currentParticipants.length, currentGroups.length);
+                copyShareLinkLabel.textContent = "Copy Link";
+                qrModal.classList.remove("d-none");
+                closeQrModalBtn.focus();
+            }
+
+            function closeQrModal() {
+                qrModal.classList.add("d-none");
+            }
+
+            function copyShareLink() {
+                if (!currentShareUrl) return;
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                    navigator.clipboard.writeText(currentShareUrl).then(function () {
+                        copyShareLinkLabel.textContent = "Copied!";
+                        setTimeout(function () {
+                            copyShareLinkLabel.textContent = "Copy Link";
+                        }, 1800);
+                    }).catch(function () {
+                        window.prompt("Copy this link:", currentShareUrl);
+                    });
+                } else {
+                    window.prompt("Copy this link:", currentShareUrl);
+                }
+            }
+
+            async function loadFromHashIfPresent() {
+                const decoded = await decodeGroupsFromHash(window.location.hash);
+                if (!decoded) return false;
+
+                currentParticipants = decoded.participants;
+                currentGroupCount = Math.max(MIN_GROUPS, Math.min(MAX_GROUPS, decoded.groups.length));
+                currentGroups = decoded.groups;
+
+                namesInput.value = currentParticipants.join("\n");
+                groupCountInput.value = String(currentGroupCount);
+                updateLivePreview();
+                renderGroups(currentGroups);
+                setViewState("results");
+                return true;
+            }
+
+            // Event Listeners
+            groupForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                generateAndDisplay("results");
+            });
+
+            namesInput.addEventListener("input", updateLivePreview);
+            groupCountInput.addEventListener("input", updateLivePreview);
+
+            minusGroupBtn.addEventListener("click", function () { adjustGroupCount(-1); });
+            plusGroupBtn.addEventListener("click", function () { adjustGroupCount(1); });
+
+            clearNamesBtn.addEventListener("click", function () {
+                namesInput.value = "";
+                clearValidationError();
+                updateLivePreview();
+                namesInput.focus();
+            });
+
+            tabSetupBtn.addEventListener("click", function () {
+                setViewState("setup");
+            });
+
+            tabResultsBtn.addEventListener("click", function () {
+                if (currentGroups.length > 0) {
+                    setViewState("results");
+                }
+            });
+
+            reshuffleBtn.addEventListener("click", reshuffleCurrent);
+            shareQrBtn.addEventListener("click", openQrModal);
+            beamerQrBtn.addEventListener("click", openQrModal);
+            beamerReshuffleBtn.addEventListener("click", reshuffleCurrent);
+
+            memberFilterInput.addEventListener("input", applyMemberFilter);
+            clearFilterBtn.addEventListener("click", function () {
+                memberFilterInput.value = "";
+                applyMemberFilter();
+                memberFilterInput.focus();
+            });
+
+            closeQrModalBtn.addEventListener("click", closeQrModal);
+            doneQrModalBtn.addEventListener("click", closeQrModal);
+            copyShareLinkBtn.addEventListener("click", copyShareLink);
+            qrModal.addEventListener("click", function (e) {
+                if (e.target === qrModal) {
+                    closeQrModal();
+                }
+            });
+
+            enterBeamerBtn.addEventListener("click", function () {
+                setViewState("beamer");
+            });
+
+            exitBeamerBtn.addEventListener("click", function () {
+                setViewState("results");
+            });
+
+            backToSetupBtn.addEventListener("click", function () {
+                setViewState("setup");
+            });
+
+            fullscreenBtn.addEventListener("click", toggleFullscreen);
+            document.addEventListener("fullscreenchange", function () {
+                syncFullscreenButton();
+                if (viewState === "beamer") {
+                    applyBeamerLayout();
+                }
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key !== "Escape") return;
+                if (!qrModal.classList.contains("d-none")) {
+                    closeQrModal();
+                    return;
+                }
+                if (viewState === "beamer" && !document.fullscreenElement) {
+                    setViewState("results");
+                }
+            });
+
+            window.addEventListener("hashchange", function () {
+                loadFromHashIfPresent();
+            });
+
+            window.addEventListener("resize", function () {
+                if (viewState !== "beamer") return;
+                if (resizeRafId !== null) cancelAnimationFrame(resizeRafId);
+                resizeRafId = requestAnimationFrame(function () {
+                    resizeRafId = null;
+                    applyBeamerLayout();
+                });
+            });
+
+            // Initialize UI state
+            updateLivePreview();
+            syncFullscreenButton();
+            loadFromHashIfPresent();
+        })();
     </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- Trying to circumevent the caching problems -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
@@ -11,11 +11,225 @@
 
     <title>Tools</title>
 
-    <!-- Bootstrap 5.3 CSS (replace with local path: /css/bootstrap.min.css) -->
-    <link href="../bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome 6 CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg-base: #233342;
+            --bg-expired: #9b2226;
+            --text-ivory: #f5efe6;
+            --text-muted-ivory: rgba(245, 239, 230, 0.68);
+            --track-bg: rgba(245, 239, 230, 0.12);
+            --surface-card: rgba(42, 60, 77, 0.72);
+            --surface-card-header: rgba(50, 71, 91, 0.92);
+            --surface-btn: #32475b;
+            --surface-btn-hover: #3f5972;
+            --surface-btn-active: #2a3c4d;
+            --surface-border: rgba(245, 239, 230, 0.18);
+            --accent-green: #2f9e6f;
+            --accent-green-hover: #37b37e;
+            --accent-green-active: #27865e;
+        }
 
-    <link href="../fontawesome/css/all.min.css" rel="stylesheet">
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--bg-base);
+            background-image: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.22) 100%);
+            background-attachment: fixed;
+            color: var(--text-ivory);
+            font-family: 'Lato', sans-serif;
+            transition: background-color 0.4s ease;
+        }
 
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Top Navigation Segmented Bar */
+        .app-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 1.5rem 0.5rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .app-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin: 0;
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            color: var(--text-ivory);
+        }
+
+        .app-brand i {
+            color: var(--accent-green);
+        }
+
+        .app-tagline {
+            margin: 0.2rem 0 0;
+            font-size: 1rem;
+            color: var(--text-muted-ivory);
+            max-width: 900px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.38rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            background-color: var(--track-bg);
+            border: 1px solid var(--surface-border);
+            color: var(--text-ivory);
+        }
+
+        /* Harmonized Buttons */
+        .btn-theme-primary,
+        .btn-theme-secondary {
+            border-radius: 12px;
+            font-weight: 700;
+            padding: 0.6rem 1.15rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn-theme-primary:active,
+        .btn-theme-secondary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-theme-primary {
+            background-color: var(--accent-green);
+            border: 1px solid transparent;
+            color: var(--text-ivory);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-theme-primary:hover,
+        .btn-theme-primary:focus-visible {
+            background-color: var(--accent-green-hover);
+            color: #ffffff;
+        }
+
+        .btn-theme-primary:active {
+            background-color: var(--accent-green-active) !important;
+            color: var(--text-ivory) !important;
+        }
+
+        .btn-theme-secondary {
+            background-color: var(--surface-btn);
+            border: 1px solid var(--surface-border);
+            color: var(--text-ivory);
+        }
+
+        .btn-theme-secondary:hover,
+        .btn-theme-secondary:focus-visible {
+            background-color: var(--surface-btn-hover);
+            border-color: rgba(245, 239, 230, 0.32);
+            color: #ffffff;
+        }
+
+        .btn-theme-secondary:active {
+            background-color: var(--surface-btn-active) !important;
+            border-color: var(--surface-border) !important;
+            color: var(--text-ivory) !important;
+        }
+    </style>
+    <style>
+        /* Tools page */
+        .tools-section {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0.75rem 1.5rem 5rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.15rem;
+            align-items: stretch;
+        }
+
+        .tool-card {
+            background-color: var(--surface-card);
+            border: 1px solid var(--surface-border);
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .tool-card:hover {
+            border-color: rgba(245, 239, 230, 0.32);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+        }
+
+        .tool-header {
+            margin: 0;
+            padding: 0.75rem 1rem;
+            background-color: var(--surface-card-header);
+            border-bottom: 1px solid var(--surface-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-ivory);
+        }
+
+        .tool-header-title {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-width: 0;
+        }
+
+        .tool-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tool-body {
+            padding: 0.85rem 1rem;
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .tool-desc {
+            margin: 0;
+            font-size: 0.98rem;
+            line-height: 1.45;
+            color: var(--text-muted-ivory);
+        }
+
+        @media (max-width: 576px) {
+            .app-header {
+                padding: 0.85rem 1rem 0.25rem;
+            }
+            .tools-section {
+                padding: 0.75rem 1rem 5rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -23,53 +237,132 @@
 
 
     <!-- Main Content -->
-    <div class="container-lg pt-4">
-            <div class="row" style="margin-bottom: 2em">
-        <div class="col-lg-12">
-            <h1>Tools & Web Applications</h1>
-            <p>These things are provided as is. No warranties and return policies.</p>
+    <header class="app-header">
+        <div>
+            <h1 class="app-brand">
+                <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+                <span>Tools &amp; Web Applications</span>
+            </h1>
+            <p class="app-tagline">These things are provided as is. No warranties and return policies.</p>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-lg-3 d-grid gap-2">
-            <a href="groups.html" class="btn btn-success btn-lg">Random Groups</a>
-            <p>Create random groups from Excel and per line text lists.</p>
-        </div>
-        <div class="col-lg-3 d-grid gap-2">
-            <a href="postit.html" class="btn btn-success btn-lg btn-lg">Post-Its</a>
-            <p>Create Post-It like text notes in the browser.</p>
-        </div>
-        <div class="col-lg-3 d-grid gap-2">
-            <a href="timer.html" class="btn btn-success btn-lg btn-block">Countdown</a>
-            <p>Simple countdown timer for presentations.</p>
-        </div>
-        <div class="col-lg-3 d-grid gap-2">
-            <a href="timer/index.html" class="btn btn-success btn-lg btn-block">Interval Timer</a>
-            <p>Simple interval timer for sports.</p>
-        </div>
-        <div class="col-lg-3 d-grid gap-2">
-            <a href="scriptrun.html" class="btn btn-success btn-lg btn-block">Javascript in browser</a>
-            <p>Simple method to run Javascript in the browser.</p>
-        </div>
-        <div class="col-lg-3 d-grid gap-2">
-            <a href="maze.html" class="btn btn-success btn-lg btn-block">Maze Generator</a>
-            <p>Maze generator based on Prim's algorithm</p>
-        </div>
-        <div class="col-lg-3 d-grid gap-2">
-            <a href="grading-scheme.html" class="btn btn-success btn-lg btn-block">Notenschema</a>
-            <p>Generates a grading scheme based on max points and HTML Code to copy.</p>
-        </div>
-        <div class="col-lg-3 d-grid gap-2">
-            <a href="sudoku/" class="btn btn-success btn-lg btn-block">Sudoku</a>
-            <p>Sudoku app with freshly generated puzzles.</p>
-        </div>
-    </div>
-    </div>
+        <span class="status-pill tabular-nums" aria-hidden="true">
+            <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+            <span>8 tools</span>
+        </span>
+    </header>
+
+    <main>
+        <section class="tools-section">
+            <div class="tools-grid">
+                <article class="tool-card">
+                    <h2 class="tool-header">
+                        <span class="tool-header-title">
+                            <i class="fa-solid fa-dice" aria-hidden="true"></i>
+                            <span class="tool-name">Random Groups</span>
+                        </span>
+                    </h2>
+                    <div class="tool-body">
+                        <p class="tool-desc">Create random groups from Excel and per line text lists.</p>
+                        <a href="groups.html" class="btn btn-theme-primary w-100">Open <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="tool-card">
+                    <h2 class="tool-header">
+                        <span class="tool-header-title">
+                            <i class="fa-solid fa-note-sticky" aria-hidden="true"></i>
+                            <span class="tool-name">Post-Its</span>
+                        </span>
+                    </h2>
+                    <div class="tool-body">
+                        <p class="tool-desc">Create Post-It like text notes in the browser.</p>
+                        <a href="postit.html" class="btn btn-theme-primary w-100">Open <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="tool-card">
+                    <h2 class="tool-header">
+                        <span class="tool-header-title">
+                            <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
+                            <span class="tool-name">Countdown</span>
+                        </span>
+                    </h2>
+                    <div class="tool-body">
+                        <p class="tool-desc">Simple countdown timer for presentations.</p>
+                        <a href="timer.html" class="btn btn-theme-primary w-100">Open <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="tool-card">
+                    <h2 class="tool-header">
+                        <span class="tool-header-title">
+                            <i class="fa-solid fa-arrows-spin" aria-hidden="true"></i>
+                            <span class="tool-name">Interval Timer</span>
+                        </span>
+                    </h2>
+                    <div class="tool-body">
+                        <p class="tool-desc">Simple interval timer for sports.</p>
+                        <a href="timer/index.html" class="btn btn-theme-primary w-100">Open <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+                <article class="tool-card">
+                    <h2 class="tool-header">
+                        <span class="tool-header-title">
+                            <i class="fa-solid fa-code" aria-hidden="true"></i>
+                            <span class="tool-name">Javascript in browser</span>
+                        </span>
+                    </h2>
+                    <div class="tool-body">
+                        <p class="tool-desc">Simple method to run Javascript in the browser.</p>
+                        <a href="scriptrun.html" class="btn btn-theme-primary w-100">Open <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="tool-card">
+                    <h2 class="tool-header">
+                        <span class="tool-header-title">
+                            <i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>
+                            <span class="tool-name">Maze Generator</span>
+                        </span>
+                    </h2>
+                    <div class="tool-body">
+                        <p class="tool-desc">Maze generator based on Prim's algorithm</p>
+                        <a href="maze.html" class="btn btn-theme-primary w-100">Open <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="tool-card">
+                    <h2 class="tool-header">
+                        <span class="tool-header-title">
+                            <i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>
+                            <span class="tool-name">Notenschema</span>
+                        </span>
+                    </h2>
+                    <div class="tool-body">
+                        <p class="tool-desc">Generates a grading scheme based on max points and HTML Code to copy.</p>
+                        <a href="grading-scheme.html" class="btn btn-theme-primary w-100">Open <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="tool-card">
+                    <h2 class="tool-header">
+                        <span class="tool-header-title">
+                            <i class="fa-solid fa-table-cells" aria-hidden="true"></i>
+                            <span class="tool-name">Sudoku</span>
+                        </span>
+                    </h2>
+                    <div class="tool-body">
+                        <p class="tool-desc">Sudoku app with freshly generated puzzles.</p>
+                        <a href="sudoku/" class="btn btn-theme-primary w-100">Open <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
 
 
     <!-- Scripts and JavaScript Libraries -->
-    <script src="../bootstrap/bootstrap.bundle.min.js"></script>
-    <script src="../js/showdown.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 

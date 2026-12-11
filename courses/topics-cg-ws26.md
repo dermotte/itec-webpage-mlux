@@ -18,7 +18,7 @@ Find the complete lecture schedule on the AAU Campus System. Unless stated other
 * Overview of PCG Algorithms and Pseudo-Random Number Generators (PRNGs) ~ [slides](https://docs.google.com/presentation/d/1DzkjyjzaPlF1ChCf5HylCfPwPcjypktuWMPcOfM6-3c/edit?usp=sharing)
 * Noise Functions ~ [slides](https://docs.google.com/presentation/d/1mDfdUQHIYDvnRhA6Aj0IXy8p4jjTQxHac9qKZFmrmHg/edit?usp=sharing)
 * Labyrinths and Maze Generation ~ [slides](https://docs.google.com/presentation/d/10QGAEzBxsOPM-lBqXzUMtG5Y4xp53qFl0obw-knU5dg/edit?usp=sharing)
-* L-Systems & Terrain Erosion
+* L-Systems & Terrain Erosion ~ [slides](https://docs.google.com/presentation/d/1_kPdHX6eqKREd1Bba16LwudrM8DKcbtKemorIafPvJI/edit?usp=sharing)
 * Fractals & Procedural Solvers (Sudoku)
 * Wave Function Collapse
 

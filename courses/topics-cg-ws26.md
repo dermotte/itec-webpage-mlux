@@ -19,8 +19,9 @@ Find the complete lecture schedule on the AAU Campus System. Unless stated other
 * Noise Functions ~ [slides](https://docs.google.com/presentation/d/1mDfdUQHIYDvnRhA6Aj0IXy8p4jjTQxHac9qKZFmrmHg/edit?usp=sharing)
 * Labyrinths and Maze Generation ~ [slides](https://docs.google.com/presentation/d/10QGAEzBxsOPM-lBqXzUMtG5Y4xp53qFl0obw-knU5dg/edit?usp=sharing)
 * L-Systems & Terrain Erosion ~ [slides](https://docs.google.com/presentation/d/1_kPdHX6eqKREd1Bba16LwudrM8DKcbtKemorIafPvJI/edit?usp=sharing)
-* Fractals & Procedural Solvers (Sudoku)
-* Wave Function Collapse
+* Fractals & Procedural Solvers (Sudoku) ~ [slides](https://docs.google.com/presentation/d/1b-qGTqTewCB5RAeeJLkB88Rd-JqhGW5U3HdnE1Mdj_Q/edit?usp=sharing)
+* Wave Function Collapse ~ [slides](https://docs.google.com/presentation/d/19oVcAx7YCQEW08-l-8uId5fvgObuP-nwutpFJG52H90/edit?usp=sharing)
+* Procedural Animation ~ [slides](https://docs.google.com/presentation/d/1trMbsEoX9jO2u2m-ejjvnGGyZlSfOlNNaEQXEbJuXEo/edit?usp=sharing)
 
 
 The source code used in lectures is available on GitHub: <https://github.com/dermotte/AdvancedTopicsCG>

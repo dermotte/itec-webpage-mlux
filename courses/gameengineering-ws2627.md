@@ -20,9 +20,8 @@ Due to the international nature of the Game Studies and Engineering program and 
 6. Playtests and Evaluation ~ [slides](https://docs.google.com/presentation/d/1YK9t44MNANu8J9R91MC-bQBALlQN4Jf1C8vjOABKOok/edit?usp=sharing) ~ [handout](https://docs.google.com/document/d/1ZFNAnkMo3BIg5ljetnZ60w-UEkMjisqN/edit?usp=sharing&ouid=110300110919325770824&rtpof=true&sd=true)
 7. Evaluation of Game Prototypes ~ [slides](https://docs.google.com/presentation/d/1SX67MN8Xo2TxizERMDrC8h4KO_9VKpoKGVthqtVyUQw/edit?usp=sharing) ~ [handout](https://docs.google.com/document/d/1uyIyB0YL418BH9DwuHAMwtGM74CIMngN/edit?usp=sharing&ouid=110300110919325770824&rtpof=true&sd=true)
 8. Animation ~ [slides](https://docs.google.com/presentation/d/1S7GnAO44ATN_rKdwpudLeEr9-aeUqHRq2N28KTJM87Q/edit?usp=sharing) ~ [handout](https://docs.google.com/document/d/1Vn5sYLKrvgejAaRjzyAywEIbh0D_EaR5/edit?usp=sharing&ouid=110300110919325770824&rtpof=true&sd=true)
-9. Game Jam Survival Guide
-10. Sound & Interactive Music
-11. Tools & Tool Chain
+9. Sound & Interactive Music ~ [slides](https://docs.google.com/presentation/d/1paUdhWJr8L53-Syynyr41NUTCPKNeGeiC-gNV9Ilkc4/edit?usp=sharing) ~ [handout](https://docs.google.com/document/d/1cUob6JI9e1Wkh5Wi3J9eTfVNxvAC2CHm/edit?usp=sharing&ouid=110300110919325770824&rtpof=true&sd=true)
+10. Tools & Tool Chain
 
 ## Modalities
 
